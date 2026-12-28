@@ -1,0 +1,6 @@
+**
+!build/
+!build/install/
+!build/install/deepcore/
+!build/install/deepcore/lib/
+!build/install/deepcore/lib/*.jar

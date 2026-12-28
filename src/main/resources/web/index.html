@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Doodle Mines · Community mine</title>
+    <meta name="theme-color" content="#eeeeee">
+    <link rel="icon" href="/mine.svg">
+    <link rel="stylesheet" href="/style.css">
+    <script defer src="/app.js"></script>
+</head>
+<body>
+<header>
+    <div class="wrap bar">
+        <a class="brand" href="#mine">
+            <svg width="35" height="35" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                <path fill="#111" d="M3 1h7v1h2v1h1v1h1v2h1v7h-1v-3h-1V8h-1V7h-1V6H9V5H8V4H6V3H3z"/>
+                <path fill="#777" d="M3 1h7v1H3zm9 2h1v1h-1zm2 3h1v7h-1z"/>
+                <path fill="#111" d="M9 6h2v2H9v2H7v2H5v2H3v1H1v-2h1v-2h2V9h2V7h3z"/>
+                <path fill="#666" d="M7 7h2v1H7v2H5v2H3v2H1v-1h1v-2h2V9h2V8h1z"/>
+            </svg>Doodle Mines
+        </a>
+        <nav aria-label="Dashboard">
+            <a href="#mine">Overview</a>
+            <a href="#leaders">Leaderboard</a>
+            <a href="#database">Database</a>
+        </nav>
+        <button id="join">How to play <span aria-hidden="true">↗</span></button>
+    </div>
+</header>
+<main class="wrap" id="mine">
+    <section class="hero" aria-labelledby="title">
+        <img src="/mine.svg" alt="" width="800" height="360">
+        <div class="readout">
+            <div class="eyebrow"><span id="status" role="status">Connecting</span>Community mine</div>
+            <h1 id="title"><span id="mined">—</span> blocks mined</h1>
+            <progress id="progress" value="0" max="100" aria-label="Progress towards next milestone"></progress>
+            <div class="goal"><span>Next milestone <strong id="next">—</strong></span><span id="remaining"></span></div>
+        </div>
+    </section>
+    <noscript>Enable JavaScript for live player statistics.</noscript>
+    <p id="outage" role="status" hidden></p>
+    <div class="grid">
+        <section id="leaders">
+            <h2>Leaderboard</h2>
+            <form id="lookup" role="search">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/>
+                </svg>
+                <input id="name" type="search" aria-label="Minecraft username" placeholder="Minecraft username"
+                       pattern="[A-Za-z0-9_]{1,16}" title="Use 1–16 letters, numbers or underscores." maxlength="16" required>
+                <button>Find player</button>
+            </form>
+            <p id="message" role="status"></p>
+            <table aria-label="Top five miners by blocks mined">
+                <thead><tr><th>Rank</th><th>Miner</th><th>Blocks</th></tr></thead>
+                <tbody id="ranking"></tbody>
+            </table>
+            <div class="empty" id="first">Loading rankings…</div>
+        </section>
+        <section id="finds">
+            <h2>Rare discoveries</h2>
+            <ul id="discoveries" aria-label="Five latest rare discoveries"></ul>
+            <div class="empty" id="quiet">Loading discoveries…</div>
+        </section>
+    </div>
+    <section id="database" class="metrics">
+        <h2>Database</h2>
+        <dl>
+            <div><dt>Operations</dt><dd id="operations">—</dd></div>
+            <div><dt>Average time</dt><dd id="latency">—</dd></div>
+            <div><dt>Active connections</dt><dd id="active">—</dd></div>
+            <div><dt>Idle connections</dt><dd id="idle">—</dd></div>
+        </dl>
+    </section>
+    <section id="server" class="metrics">
+        <h2>Server</h2>
+        <dl>
+            <div><dt title="Share of available CPU capacity used by Java">Process CPU</dt><dd id="cpu">—</dd></div>
+            <div><dt>Used Java heap</dt><dd id="heap">—</dd></div>
+            <div><dt><abbr title="Ticks per second">TPS</abbr></dt><dd id="tps">—</dd></div>
+            <div><dt><abbr title="Mean processing time in milliseconds per tick">MSPT</abbr></dt><dd id="mspt">—</dd></div>
+        </dl>
+    </section>
+    <footer>Doodle Mines <span id="refreshed"></span></footer>
+</main>
+<dialog id="profile" aria-labelledby="player">
+    <form method="dialog"><button aria-label="Close profile">×</button></form>
+    <p class="eyebrow">Miner profile</p>
+    <h2 id="player"></h2>
+    <p id="stats"></p>
+    <h3>Ore inventory</h3>
+    <dl id="inventory"></dl>
+</dialog>
+<dialog id="guide" aria-labelledby="instructions">
+    <form method="dialog"><button aria-label="Close instructions">×</button></form>
+    <p class="eyebrow">Minecraft Java · 26.4.1</p>
+    <h2 id="instructions">How to play</h2>
+    <p>Open Multiplayer → Direct Connection and enter your Doodle Mines server address. For local play, use the default <code>localhost:25565</code> unless you changed the port.</p>
+    <p>Mine ore to earn coins. Use <code>/stats</code> to check your haul and <code>/upgrade</code> to increase your pickaxe multiplier.</p>
+    <p>Check <code>/top</code> for the leaderboard and <code>/progress</code> for the next community milestone. Every 100 blocks counts as one milestone.</p>
+</dialog>
+</body>
+</html>
