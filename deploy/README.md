@@ -50,6 +50,8 @@ bash ~/doodlemines/update.sh --check-config
 
 ## Publish and start
 
+Restrict the GitHub `production` environment to the `main` branch. Only the release job uses this environment and it authenticates with the built-in `GITHUB_TOKEN`. Never add database credentials to GitHub.
+
 In GitHub select **Actions → Doodle Mines → Run workflow**, select `main` and run once for a new commit. Wait for **CI green** and **release**. Check the latest stable release is `doodle-<40 lowercase commit hex digits>` with `doodlemines.tar.gz`. Pushes alone do not release.
 
 Start the updater through systemd so runs cannot overlap. Verify the first install before enabling boot startup and five-minute polling. Later releases need only the workflow step.
