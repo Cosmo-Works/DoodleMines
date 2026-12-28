@@ -58,6 +58,22 @@ class WebTest {
     }
 
     @Test
+    void servesPublicJoinInstructions() throws Exception {
+        try (var web = new Web("127.0.0.1", 0, () -> fail("guide does not need a summary"),
+                name -> fail("guide does not need a player lookup"))) {
+            var response = get(web, "/");
+            assertEquals(200, response.statusCode());
+            var guide = response.body().split("<dialog id=\"guide\"", 2);
+            assertEquals(2, guide.length);
+            for (String text : List.of("26.4.1", "Multiplayer", "Direct Connection", "play.cosmoworks.dev",
+                    "Join Server", "Up to 5 players", "/stats", "/upgrade", "/top", "/progress", "every 100 blocks")) {
+                assertTrue(guide[1].contains(text), text);
+            }
+            assertFalse(guide[1].contains("localhost"));
+        }
+    }
+
+    @Test
     void rejectsMalformedNamesAndUnknownAssetsAndHidesDatabaseErrors() throws Exception {
         try (var web = new Web("127.0.0.1", 0, () -> {
             throw new IllegalStateException("private details");

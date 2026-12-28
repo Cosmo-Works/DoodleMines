@@ -18,6 +18,7 @@ import net.minestom.server.event.player.PlayerDisconnectEvent;
 import net.minestom.server.event.player.PlayerSpawnEvent;
 import net.minestom.server.event.player.PlayerStartDiggingEvent;
 import net.minestom.server.event.player.PlayerSwapItemEvent;
+import net.minestom.server.event.server.ServerListPingEvent;
 import net.minestom.server.instance.InstanceContainer;
 import net.minestom.server.instance.WorldBorder;
 import net.minestom.server.instance.block.Block;
@@ -43,6 +44,7 @@ public final class MiningGame {
     private final Store store;
     private final PlayerJobs jobs;
     private final Quarry quarry = new Quarry();
+    private final PlayerSlots slots = new PlayerSlots();
     private final Map<Player, Quarry.Dig> digging = new ConcurrentHashMap<>();
     private final InstanceContainer world = MinecraftServer.getInstanceManager().createInstanceContainer();
 
@@ -61,7 +63,11 @@ public final class MiningGame {
         events.addListener(PlayerStartDiggingEvent.class, this::startDig);
         events.addListener(PlayerBlockBreakEvent.class, this::finishDig);
         events.addListener(PlayerCancelDiggingEvent.class, event -> digging.remove(event.getPlayer()));
-        events.addListener(PlayerDisconnectEvent.class, event -> digging.remove(event.getPlayer()));
+        events.addListener(PlayerDisconnectEvent.class, event -> {
+            slots.release(event.getPlayer());
+            digging.remove(event.getPlayer());
+        });
+        events.addListener(ServerListPingEvent.class, slots::advertise);
         events.addListener(PlayerBlockPlaceEvent.class, event -> event.setCancelled(true));
         events.addListener(ItemDropEvent.class, event -> event.setCancelled(true));
         events.addListener(PlayerSwapItemEvent.class, event -> event.setCancelled(true));
@@ -78,17 +84,29 @@ public final class MiningGame {
 
     private void join(AsyncPlayerConfigurationEvent event) {
         var player = event.getPlayer();
+        if (!slots.reserve(player)) {
+            if (player.isOnline()) {
+                player.kick(text("Could not join Doodle Mines. The server may be full (" + PlayerSlots.LIMIT
+                        + " players), or your account may already be connected. Please try again."));
+            }
+            return;
+        }
+
         var id = player.getUuid();
         String name = player.getUsername();
+        boolean configured = false;
         try {
             jobs.forPlayer(id).submit(() -> store.join(id, name)).get();
             event.setSpawningInstance(world);
             player.setRespawnPoint(new Pos(0.5, 65, 0.5, 0, 32));
+            configured = true;
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             player.kick(text("Server stopping."));
         } catch (ExecutionException | RejectedExecutionException e) {
             player.kick(text("Could not load your miner. Please reconnect."));
+        } finally {
+            if (!configured) slots.release(player);
         }
     }
 
