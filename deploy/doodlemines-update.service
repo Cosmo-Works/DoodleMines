@@ -1,0 +1,8 @@
+[Unit]
+Description=Install the latest stable Doodle Mines release
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bash %h/doodlemines/update.sh
+NoNewPrivileges=yes
+TimeoutStartSec=15min
