@@ -1,5 +1,6 @@
 package dev.cosmoworks.deepcore.game;
 
+import net.minestom.server.MinecraftServer;
 import net.minestom.server.entity.Player;
 import net.minestom.server.event.server.ServerListPingEvent;
 import net.minestom.server.ping.Status;
@@ -7,6 +8,11 @@ import net.minestom.server.ping.Status;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+
+import static net.kyori.adventure.text.Component.text;
+import static net.kyori.adventure.text.format.NamedTextColor.GRAY;
+import static net.kyori.adventure.text.format.NamedTextColor.WHITE;
+import static net.kyori.adventure.text.format.TextDecoration.BOLD;
 
 final class PlayerSlots {
 
@@ -34,6 +40,11 @@ final class PlayerSlots {
     void advertise(ServerListPingEvent event) {
         var status = event.getStatus();
         var players = Status.PlayerInfo.builder(status.playerInfo()).maxPlayers(LIMIT).build();
-        event.setStatus(Status.builder(status).playerInfo(players).build());
+        var description = text()
+                .append(text("Doodle Mines", WHITE, BOLD))
+                .append(text("  •  Java " + MinecraftServer.VERSION_NAME
+                        + "\nMine ore, earn coins and upgrade your pickaxe.", GRAY))
+                .build();
+        event.setStatus(Status.builder(status).description(description).playerInfo(players).build());
     }
 }

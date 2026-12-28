@@ -1,5 +1,6 @@
 package dev.cosmoworks.deepcore.game;
 
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import net.minestom.server.Auth;
 import net.minestom.server.MinecraftServer;
 import net.minestom.server.entity.Player;
@@ -115,7 +116,7 @@ class PlayerSlotsTest {
     }
 
     @Test
-    void advertisesFiveSlotsWithoutReplacingTheOnlineCountWithReservations() {
+    void advertisesMotdAndFiveSlotsWithoutCountingReservationsAsOnline() {
         var slots = new PlayerSlots();
         assertTrue(slots.reserve(player(UUID.randomUUID())));
 
@@ -125,6 +126,8 @@ class PlayerSlotsTest {
 
         assertEquals(3, event.getStatus().playerInfo().onlinePlayers());
         assertEquals(5, event.getStatus().playerInfo().maxPlayers());
+        assertEquals("Doodle Mines  •  Java 26.4.1\nMine ore, earn coins and upgrade your pickaxe.",
+                PlainTextComponentSerializer.plainText().serialize(event.getStatus().description()));
     }
 
     private static Player player(UUID id) {
