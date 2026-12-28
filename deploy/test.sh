@@ -32,7 +32,7 @@ curl() {
             echo download >> actions
             cat package.tar.gz ;;
         http://127.0.0.1:8080/api/summary) echo '{"server":{}}' ;;
-        *) exit 99 ;;
+        *) echo unexpected-request >> actions; exit 99 ;;
     esac
 }
 systemctl() {
@@ -123,6 +123,7 @@ bash "$updater"
 
 rm rejected
 release "$second"
+unset offline
 export cannot_start=$second
 reject
 [[ $(readlink current) == "$first" && $(tail -n2 actions) == "$(printf '%s\n%s' "$second" "$first")" ]]
