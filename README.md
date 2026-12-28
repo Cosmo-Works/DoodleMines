@@ -15,3 +15,5 @@ docker compose up -d --wait db
 Join `127.0.0.1:25565` in Minecraft Java 26.4.1 and open the [dashboard](http://127.0.0.1:8080).
 If the port is busy, set `$env:MC_PORT = "25566"` before running Gradle and join on that port.
 Keep this setup local. Offline mode lets anyone use another player's name.
+
+For a private EC2 installation, [provision database secrets before publishing a release](deploy/README.md).
